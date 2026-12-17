@@ -30,7 +30,7 @@
 
 ## Lucide 아이콘
 
-아이콘은 `lucide-react`에서 컴포넌트로 가져온다. 이 저장소의 메뉴 버튼은 `Play`, `FolderOpen`, `Bookmark`, `Settings`, `Power`를 사용한다.
+아이콘은 `lucide-react`에서 컴포넌트로 가져온다. 이 저장소의 메뉴 버튼은 `Play`, `FolderOpen`, `Bookmark`, `Activity`, `Power`를 사용한다.
 
 ```tsx
 import { Play } from 'lucide-react';

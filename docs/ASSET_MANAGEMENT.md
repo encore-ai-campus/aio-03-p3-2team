@@ -1,140 +1,35 @@
-# 에셋 관리 구조
+# 에셋 관리 가이드
 
-배경, 캐릭터 이미지, 이벤트 CG, 배경 음악(BGM)은 `frontend/public/assets/`에 두고, `catalog.json`에 ID와 파일 경로를 등록한다.
+## 현재 등록 현황
 
-## 폴더 구조
+게임 에셋은 [catalog.json](../frontend/public/assets/catalog.json)에 등록한다. 브라우저가 읽는 파일은 `frontend/public/assets/`에, 시작 화면에서 번들로 불러오는 배경·로고는 `frontend/src/assets/`에 둔다.
 
-```text
-frontend/public/assets/
-├── catalog.json
-├── backgrounds/
-│   └── cafe/
-│       └── evening/
-│           └── snow/
-│               └── cafe_023.webp
-├── characters/
-│   └── heroine_a/
-│       ├── default/
-│       │   ├── neutral.webp
-│       │   └── smile.webp
-│       └── date/
-│           └── neutral.webp
-├── cg/
-│   └── gym_training/
-│       └── bench_press.png
-└── music/
-    └── romantic_piano.mp3
-```
+| 카탈로그 항목 | 등록 수 | 용도 |
+| --- | ---: | --- |
+| `background` | 28 | 장소·시간·날씨에 맞는 장면 배경 |
+| `character` | 5 | 인물별 의상과 표정 이미지 묶음 |
+| `event_cg` | 3 | 운동 장면의 한 장짜리 이벤트 CG |
+| `music` | 0 | 카탈로그 구조만 마련됨 |
 
-| 종류 | 경로 규칙 |
-| --- | --- |
-| 배경 | `backgrounds/<location>/<time>/<weather>/<background_id>.webp` |
-| 캐릭터 | `characters/<character_id>/<outfit>/<expression>.webp` |
-| 이벤트 CG | `cg/<scene_group>/<file_name>.png` |
-| 배경 음악 | `music/<bgm_id>.mp3` |
+위 수치는 현재 카탈로그 항목 수다. 캐릭터 이미지 개별 파일 수와는 다르다. 등록되지 않은 음악 재생을 현재 기능으로 설명하지 않는다.
 
-캐릭터 이미지는 의상과 표정 조합마다 투명 WebP 한 장으로 저장한다. 예를 들어 평상복 차림으로 웃는 A는 `characters/heroine_a/default/smile.webp`에 저장한다.
+## 경로와 식별자
 
-## 카탈로그 형식
-
-카탈로그의 `background`, `character`, `event_cg`, `music`은 각각 에셋 목록을 담는 배열이다. 각 항목에 ID를 필드로 기록하고, 등록할 에셋이 없는 종류는 빈 배열(`[]`)로 둔다. 같은 배열 안에서 ID는 고유해야 한다. `event_cg`는 배경과 인물이 함께 그려진 한 장짜리 장면 이미지이며, 현재는 에셋 등록용이다.
-
-```json
-{
-  "background": [
-    {
-      "background_id": "cafe_023",
-      "location": "cafe",
-      "time": "evening",
-      "weather": "snow",
-      "description": "창밖으로 눈이 내리고, 창가 테이블에 따뜻한 조명이 비치는 저녁 카페.",
-      "season": "winter",
-      "mood": ["warm", "romantic"],
-      "path": "backgrounds/cafe/evening/snow/cafe_023.webp"
-    }
-  ],
-  "character": [
-    {
-      "character_id": "heroine_a",
-      "outfits": [
-        {
-          "outfit": "default",
-          "expressions": [
-            {
-              "expression": "neutral",
-              "path": "characters/heroine_a/default/neutral.webp"
-            },
-            {
-              "expression": "smile",
-              "path": "characters/heroine_a/default/smile.webp"
-            }
-          ]
-        },
-        {
-          "outfit": "date",
-          "expressions": [
-            {
-              "expression": "neutral",
-              "path": "characters/heroine_a/date/neutral.webp"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "event_cg": [
-    {
-      "cg_id": "gym_bench_press",
-      "character_id": "prince",
-      "outfit": "under_armour",
-      "path": "cg/gym_training/bench_press.png"
-    }
-  ],
-  "music": [
-    {
-      "bgm_id": "romantic_piano",
-      "title": "눈 내리는 저녁",
-      "mood": ["warm", "romantic"],
-      "loop": true,
-      "path": "music/romantic_piano.mp3"
-    }
-  ]
-}
-```
-
-### 배경
-
-게임은 `background` 배열에서 `background_id`가 일치하는 배경을 찾는다. 장소, 시간대, 날씨 필드의 값은 경로의 폴더 이름과 일치해야 한다.
-
-| 필드 | 필수 | 값 |
+| 종류 | 카탈로그 정보 | 예시 경로 |
 | --- | --- | --- |
-| `background_id` | 예 | 배경 ID. 확장자를 뺀 파일명과 일치 |
-| `location` | 예 | 장소 ID. 예를 들어 `cafe` |
-| `time` | 예 | `morning`, `day`, `evening`, `night` |
-| `weather` | 예 | `clear`, `cloudy`, `rain`, `snow` |
-| `description` | 예 | 이미지에 보이는 공간, 조명, 주요 사물을 한두 문장으로 설명한 문자열 |
-| `path` | 예 | `assets/` 기준 이미지 상대 경로 |
-| `season` | 아니요 | 계절 ID. 예를 들어 `winter` |
-| `mood` | 아니요 | 분위기 태그 배열. 예를 들어 `["warm", "romantic"]` |
+| 배경 | `background_id`, 장소, 시간, 날씨, 설명, 파일 경로 | `backgrounds/cafe/evening/snow/cafe_023.webp` |
+| 인물 | `character_id`, 의상별 `expression`과 파일 경로 | `characters/heroine_a/default/neutral.png` |
+| 이벤트 CG | `cg_id`, 인물·의상, 파일 경로 | `cg/gym_training/bench_press.png` |
+| 음악 | `bgm_id`, 곡 정보와 파일 경로 | 현재 등록 없음 |
 
-### 캐릭터
+카탈로그의 `path`는 `frontend/public/assets/`를 기준으로 한 상대 경로다. 브라우저 요청에는 앞에 `/assets/`를 붙인다. 시나리오는 카탈로그 ID를 참조하고, 게시 전에 참조가 유효한지 검사한다. 기존 ID를 다른 이미지로 바꾸면 이미 게시된 장면의 재현성에 영향을 줄 수 있으므로 새 에셋은 새 ID로 등록한다.
 
-`character` 배열의 각 항목은 기존 `character_id`와 `outfits` 배열을 갖는다. `outfits`에는 보유한 의상만 등록한다. 현재 서윤·도희는 평상복(`default`)과 데이트 의상(`date`), 달리는 겨울 외투(`default`)와 운동복(`sportswear`)을 갖는다. 의상마다 `expressions` 배열에 표정 ID(`expression`)와 이미지 경로(`path`)를 담고, 같은 의상 안에서 표정 ID를 중복 등록하지 않는다. 가능하면 `neutral`을 포함한다. 달리의 운동복처럼 중립 표정 이미지가 없으면 해당 의상의 첫 이미지를 대신 표시한다.
+## 추가 절차
 
-장면에서 의상을 정하고, 발화의 `expression`으로 그 의상의 표정 이미지를 고른다. 장면에 의상 지정이 없으면 `default`를 사용한다. 요청한 표정이 해당 의상에 없으면 같은 의상의 `neutral`을 사용한다. 예를 들어 A가 데이트 의상으로 등장하는 장면에서 `smile` 이미지가 없다면 `characters/heroine_a/date/neutral.webp`를 표시한다.
+1. 파일을 종류별 폴더에 넣고 브라우저에서 사용할 크기와 투명도를 확인한다.
+2. `catalog.json`의 해당 배열에 고유 ID와 실제 상대 경로를 등록한다.
+3. 이미지 경로가 열리는지, 캐릭터의 의상·표정 대체가 자연스러운지 게임 화면에서 확인한다.
+4. 출처와 이용 조건을 [에셋 라이선스](ASSET_LICENSES.md)에 기록한다.
+5. 시나리오에서 새 에셋을 참조하면 게시 검증과 해당 장면을 함께 확인한다.
 
-### 배경 음악
-
-게임은 `music` 배열에서 장면의 `bgm_id`와 일치하는 곡을 찾는다. 여러 장면에서 같은 곡을 사용할 때는 같은 `bgm_id`를 참조한다.
-
-| 필드 | 필수 | 값 |
-| --- | --- | --- |
-| `bgm_id` | 예 | 배경 음악 ID. 확장자를 뺀 파일명과 일치 |
-| `title` | 예 | 곡 이름 |
-| `mood` | 예 | 장면과 음악을 연결하는 분위기 태그 배열 |
-| `loop` | 예 | 반복 재생이면 `true`, 한 번만 재생하면 `false` |
-| `path` | 예 | `assets/` 기준 MP3 상대 경로 |
-
-## 게임에서 참조하기
-
-카탈로그의 모든 파일 경로는 `assets/`를 기준으로 한 상대 경로다. 브라우저에서 읽을 때 경로 앞에 `/assets/`를 붙인다. 배경 ID `cafe_023`은 `/assets/backgrounds/cafe/evening/snow/cafe_023.webp`, BGM ID `romantic_piano`는 `/assets/music/romantic_piano.mp3`로 불러온다.
+시각 규칙은 [화면 디자인](../DESIGN.md), 장면 사용 흐름은 [게임 시스템](game_system.md)을 따른다.
