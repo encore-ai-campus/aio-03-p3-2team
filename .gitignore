@@ -21,3 +21,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 game-sessions.db*
+
+# Local presentation materials
+/PRESENTATION.html
+/PRESENTATION_DEMO.md
+/demo-recovery.sh
