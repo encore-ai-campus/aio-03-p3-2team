@@ -26,10 +26,13 @@
 | [개발 가이드](docs/DEVELOPMENT.md) | 로컬 실행, 검사·빌드, 기술 스택 및 API 사용법 |
 | [시스템 아키텍처](docs/ARCHITECTURE.md) | 시나리오 실행, 캐릭터 상태·기억, 저장·복원 구조 |
 | [게임 시스템 설계](docs/game_system.md) | 게임 규칙과 진행 시스템 |
-| [프롤로그 시나리오](docs/scenarios/prologue.md) | 데모 시나리오 흐름과 분기 |
+| [프롤로그 시나리오 구현](backend/app/scenarios.py) | 게시 시나리오 흐름과 분기 |
 | [에셋 관리 가이드](docs/ASSET_MANAGEMENT.md) | 에셋 디렉터리와 등록·사용 규칙 |
 | [에셋 라이선스](docs/ASSET_LICENSES.md) | 저장소에서 사용하는 에셋의 출처와 라이선스 |
 | [배포 계획](docs/deploy.md) | 기존 배포 계획 문서 |
-| [멀티 에이전트 아키텍처 설계서](docs/reports/architecture.md) | 제출 산출물: 에이전트 역할·작업 전달·구조 선택 이유 |
-| [배포 및 장애 복구 보고서](docs/reports/deployment-recovery.md) | 제출 산출물: 배포 구성, 장애 감지·복구, 시험 결과 |
-| [파이프라인 구현 결과 보고서](docs/reports/pipeline.md) | 제출 산출물: CI/CD 흐름, 검사 기준, 알림 |
+| [멀티 에이전트 아키텍처 설계서](docx/MULTI_AGENT_ARCHITECTURE.docx) | 제출 산출물: 에이전트 역할·작업 전달·구조 선택 이유 |
+| [배포 및 장애 복구 보고서](docx/DEPLOYMENT_RECOVERY_REPORT.docx) | 제출 산출물: 배포 구성, 장애 감지·복구, 시험 결과 |
+| [파이프라인 구현 결과 보고서](docx/PIPELINE_IMPLEMENTATION_REPORT.docx) | 제출 산출물: CI/CD 흐름, 검사 기준, 알림 |
+| [20분 발표 자료](PRESENTATION.html) | 브라우저에서 바로 여는 13장 HTML 슬라이드 |
+| [발표·시연 가이드](PRESENTATION_DEMO.md) | 발표 순서, 실제 서비스 시연, 예비 실행 절차 |
+| [장애 복구 시연 스크립트](demo-recovery.sh) | 통제된 복구 시험 실행 명령 |
